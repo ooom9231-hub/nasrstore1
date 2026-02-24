@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شفائي | لوحة التحكم</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css"> <!-- Base styles -->
+    <link rel="stylesheet" href="admin.css"> <!-- Admin specific styles -->
+</head>
+
+<body>
+    <div class="shape-blob shape-1" style="top: -150px; left: -150px;"></div>
+    <div class="shape-blob shape-2" style="bottom: -150px; right: auto; left: 50px;"></div>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <span class="logo-text" style="font-size: 1.5rem;">شفائي</span>
+                    <span class="logo-dot">.</span>
+                </a>
+                <span class="badge">مشرف</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active">المنتجات</a></li>
+                    <li><a href="#">الطلبات (تجريبي)</a></li>
+                    <li><a href="#">الإعدادات</a></li>
+                    <li><a href="index.html">عرض الموقع</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>إدارة المنتجات</h1>
+                <div class="user-profile">المسؤول</div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Add/Edit Form -->
+                <div class="card form-card">
+                    <h2 id="form-title">إضافة منتج جديد</h2>
+                    <form id="product-form">
+                        <input type="hidden" id="product-id">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>اسم المنتج</label>
+                                <input type="text" id="product-name" placeholder="مثال: دعامة ركبة" required>
+                            </div>
+                            <div class="form-group">
+                                <label>القسم</label>
+                                <select id="product-category" required>
+                                    <option value="Back Support">دعامات الظهر</option>
+                                    <option value="Knee Support">دعامات الركبة</option>
+                                    <option value="Neck Support">دعامات الرقبة</option>
+                                    <option value="Wrist Support">دعامات المعصم</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>السعر ($)</label>
+                                <input type="number" id="product-price" step="0.01" placeholder="49.99" required>
+                            </div>
+                            <!-- Simple mock for image selection to keep it purely Client-Side -->
+                            <div class="form-group">
+                                <label>لون المنتج</label>
+                                <select id="product-color">
+                                    <option value="blue">أزرق</option>
+                                    <option value="green">أخضر</option>
+                                    <option value="purple">أرجواني</option>
+                                    <option value="teal">فيروزي</option>
+                                      <option value="teal">اسود</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="save-btn">حفظ المنتج</button>
+                            <button type="button" class="btn btn-sm" id="cancel-btn"
+                                style="display: none;">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Products Table -->
+                <div class="card table-card">
+                    <h2>المخزون</h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>اسم المنتج</th>
+                                    <th>القسم</th>
+                                    <th>السعر</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body">
+                                <!-- JS will populate this -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
